@@ -1,0 +1,1054 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Krishna Dwivedi • Creative Engineer — AI Workflows &amp; Video Editing</title>
+    <meta
+      name="description"
+      content="Krishna Dwivedi — Video editor & creator, B.Tech CSE-AI at MPEC Kanpur. Focused on AI workflows, agentic AI, automations, video editing, and ShortsSaathi. Freelance on Fiverr (og_radhey). Based in Kannauj, UP."
+    />
+    <meta name="theme-color" content="#0a0907" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Krishna Dwivedi • Creative Engineer — AI Workflows &amp; Video Editing" />
+    <meta
+      property="og:description"
+      content="B.Tech CSE-AI, MPEC Kanpur (AKTU). AI workflows, agentic AI, automations, video editing, Three.js &amp; GSAP. Fiverr: og_radhey."
+    />
+    <meta property="og:image" content="./og-preview.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Krishna Dwivedi • Creative Engineer" />
+    <meta name="twitter:description" content="AI Workflows • Agentic AI • Automations • Video Editing • 3D Web" />
+    <meta name="twitter:image" content="./og-preview.svg" />
+    <script type="module" crossorigin src="./assets/main-D9Iy23mT.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/DRACOLoader-4vF1_Lip.js">
+    <link rel="stylesheet" crossorigin href="./assets/DRACOLoader-4OId9l0t.css">
+    <link rel="stylesheet" crossorigin href="./assets/main-Czx1V42T.css">
+  </head>
+  <body class="is-loading">
+    <!-- ==================== SHUTTER PRELOADER ==================== -->
+    <div class="loader" id="loader" aria-hidden="true">
+      <div class="loader-panel loader-top"></div>
+      <div class="loader-panel loader-bottom"></div>
+      <div class="loader-readout">
+        <div class="loader-meta">FILE 001-KD // KANNAUJ, UP // SHORTSSAATHI</div>
+        <div class="loader-pct"><span id="loader-pct">000</span>%<span class="caret caret-green"></span></div>
+      </div>
+    </div>
+
+    <!-- ==================== CUSTOM 4-QUADRANT RETICLE CURSOR ==================== -->
+    <div id="cursor" class="cursor" aria-hidden="true">
+      <svg class="cursor-reticle" viewBox="0 0 80 80" fill="none">
+        <path d="M22 6H6V22" stroke="currentColor" stroke-width="2.6" />
+        <path d="M58 6H74V22" stroke="currentColor" stroke-width="2.6" />
+        <path d="M22 74H6V58" stroke="currentColor" stroke-width="2.6" />
+        <path d="M58 74H74V58" stroke="currentColor" stroke-width="2.6" />
+        <line x1="40" y1="18" x2="40" y2="30" stroke="currentColor" stroke-width="1.6" />
+        <line x1="40" y1="50" x2="40" y2="62" stroke="currentColor" stroke-width="1.6" />
+        <line x1="18" y1="40" x2="30" y2="40" stroke="currentColor" stroke-width="1.6" />
+        <line x1="50" y1="40" x2="62" y2="40" stroke="currentColor" stroke-width="1.6" />
+        <circle cx="40" cy="40" r="2.6" fill="currentColor" />
+      </svg>
+      <div class="cursor-label" id="cursor-label" hidden>
+        <span id="cursor-label-text">&gt; AUTHORIZE INCISION</span><span class="caret caret-yellow"></span>
+      </div>
+    </div>
+
+    <!-- ==================== DIAGONAL CHROMATIC SLASH OVERLAY ==================== -->
+    <div class="slash-overlay" id="slash-overlay" aria-hidden="true">
+      <div class="slash-flash"></div>
+      <div class="slash-beam"></div>
+      <div class="slash-rgb-split"></div>
+    </div>
+
+    <!-- ==================== FILM GRAIN & SCANLINE ATMOSPHERE ==================== -->
+    <div class="film-grain" aria-hidden="true"></div>
+    <div class="scanline-veil" aria-hidden="true"></div>
+
+    <!-- ==================== FIXED THREE.JS WEBGL STAGE ==================== -->
+    <div class="webgl-stage" id="webgl-stage" aria-hidden="true">
+      <canvas id="gl-canvas"></canvas>
+    </div>
+
+    <!-- ==================== TOP STATUS BAR ==================== -->
+    <header class="topbar" id="topbar">
+      <div class="topbar-left" id="topbar-breadcrumb">
+        FILE 001-KD // CLASSIFIED // SHORTSSAATHI
+      </div>
+      <div class="topbar-right">
+        <button type="button" class="cmdk-trigger" id="cmdk-trigger" aria-label="Open command palette" data-cursor="> CMD + K" data-cursor-theme="yellow">
+          CMD+K
+        </button>
+        <div class="palette-switch" id="palette-switch" role="group" aria-label="Color palette">
+          <button type="button" class="pal-btn is-active" data-pal="cyber">CYBER</button>
+          <button type="button" class="pal-btn" data-pal="neural">NEURAL</button>
+          <button type="button" class="pal-btn" data-pal="matrix">MATRIX</button>
+        </div>
+        <span class="topbar-class">AGENTIC AI &amp; EDIT LAB</span>
+        <span class="topbar-sep">//</span>
+        <time class="topbar-clock" id="topbar-clock">2026.12.25 - 00:00:00</time>
+      </div>
+      <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+    </header>
+
+    <!-- ==================== RIGHT VERTICAL STATUS RAIL ==================== -->
+    <aside class="specimen-vertical" aria-hidden="true">
+      <span id="rail-text">SPECIMEN 001-KD // AI WORKFLOW LAB - UNFOLDING</span>
+      <span class="rail-status" id="rail-status">LIVE</span><span class="caret caret-pink"></span>
+    </aside>
+
+    <!-- Floating Animated Scroll-Down Indicator (auto-hides at Finale) -->
+    <div class="scroll-cue" id="scroll-cue" aria-hidden="true">
+      <span class="scroll-cue-txt">SCROLL</span>
+      <span class="scroll-cue-line"><i></i></span>
+    </div>
+
+    <main id="main-content">
+      <!-- ==================== SECTION 1: HERO ==================== -->
+      <section class="section hero" id="hero" aria-label="Hero">
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <div class="hero-badges anim-hero">
+              <span class="badge badge-yellow">NAME: KRISHNA DWIVEDI</span>
+              <span class="badge badge-pink">OCCUPATION:</span>
+            </div>
+
+            <h1 class="hero-title" aria-label="Creative Engineer">
+              <span class="title-mask"><span class="title-word line-top">CREATIVE</span></span>
+              <span class="title-mask"><span class="title-word line-bottom">ENGINEER</span></span>
+            </h1>
+
+            <div class="hero-threat anim-hero">
+              <span class="threat-plus">+</span>
+              <span class="threat-lbl">STATUS:</span>
+              <span class="threat-val">AVAILABLE ON FIVERR (OG_RADHEY)</span>
+            </div>
+
+            <dl class="hero-bio anim-hero">
+              <div><dt>FOCUS</dt><dd>AI Workflows • Agentic AI • Video Editing &amp; Motion</dd></div>
+              <div><dt>EDUCATION</dt><dd>B.Tech CSE-AI, MPEC Kanpur (AKTU) 2025–2029</dd></div>
+              <div><dt>COMMUNITY</dt><dd>Tech4Hack Lead • GDG Kanpur &amp; AWS Dehradun</dd></div>
+              <div><dt>FREELANCE</dt><dd>Fiverr — og_radhey • Kannauj, UP, India</dd></div>
+              <div><dt>GOAL</dt><dd>Foreign job after B.Tech</dd></div>
+            </dl>
+
+            <div class="hero-ctas anim-hero">
+              <a
+                href="#incision"
+                class="hazard-tag"
+                id="hero-scroll-btn"
+                data-cursor="> START DISSECTION"
+                data-cursor-theme="yellow"
+              >
+                <span class="hazard-tag-text">SCROLL TO START DISSECTION</span>
+                <span class="hazard-chevrons" aria-hidden="true"></span>
+              </a>
+
+              <button
+                type="button"
+                id="hero-cv-btn"
+                class="cv-download-btn"
+                data-cursor="> CHOOSE CV PDF"
+                data-cursor-theme="yellow"
+              >
+                DOWNLOAD CV ↓
+              </button>
+
+              <a
+                href="./brain.html"
+                class="text-box-btn"
+                data-cursor="> FULL 3D BRAIN"
+                data-cursor-theme="pink"
+              >
+                3D BRAIN LAB ↗
+              </a>
+
+              <button
+                type="button"
+                class="sound-toggle marching-border"
+                id="sound-toggle"
+                aria-pressed="false"
+                data-cursor="> TOGGLE SFX"
+                data-cursor-theme="yellow"
+              >
+                <span class="sound-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span id="sound-toggle-label">ENABLE SOUND</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Large Chamfered Hero Frame around the Real 3D Brain -->
+          <div class="hero-frame-box" id="hero-frame-box">
+            <svg class="chamfer-svg" viewBox="0 0 820 600" preserveAspectRatio="none" aria-hidden="true">
+              <polygon
+                class="draw-stroke"
+                points="38,1 819,1 819,544 764,599 1,599 1,38"
+                fill="rgba(20, 18, 16, 0.24)"
+                stroke="#f2ede4"
+                stroke-width="1"
+                vector-effect="non-scaling-stroke"
+              />
+            </svg>
+            <div class="barcode hero-barcode" aria-hidden="true">
+              <svg viewBox="0 0 240 34" preserveAspectRatio="none">
+                <g fill="#f2ede4">
+                  <rect x="0" y="0" width="4" height="34" />
+                  <rect x="7" y="0" width="2" height="34" />
+                  <rect x="13" y="0" width="7" height="34" />
+                  <rect x="24" y="0" width="2" height="34" />
+                  <rect x="29" y="0" width="4" height="34" />
+                  <rect x="37" y="0" width="8" height="34" />
+                  <rect x="49" y="0" width="2" height="34" />
+                  <rect x="55" y="0" width="5" height="34" />
+                  <rect x="64" y="0" width="2" height="34" />
+                  <rect x="70" y="0" width="7" height="34" />
+                  <rect x="81" y="0" width="3" height="34" />
+                  <rect x="88" y="0" width="5" height="34" />
+                  <rect x="97" y="0" width="2" height="34" />
+                  <rect x="103" y="0" width="8" height="34" />
+                  <rect x="115" y="0" width="2" height="34" />
+                  <rect x="121" y="0" width="6" height="34" />
+                  <rect x="131" y="0" width="3" height="34" />
+                  <rect x="138" y="0" width="2" height="34" />
+                  <rect x="144" y="0" width="7" height="34" />
+                  <rect x="155" y="0" width="2" height="34" />
+                  <rect x="161" y="0" width="5" height="34" />
+                  <rect x="170" y="0" width="3" height="34" />
+                  <rect x="177" y="0" width="8" height="34" />
+                  <rect x="189" y="0" width="2" height="34" />
+                  <rect x="195" y="0" width="6" height="34" />
+                  <rect x="205" y="0" width="2" height="34" />
+                  <rect x="211" y="0" width="4" height="34" />
+                  <rect x="219" y="0" width="2" height="34" />
+                  <rect x="225" y="0" width="7" height="34" />
+                  <rect x="235" y="0" width="5" height="34" />
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Kinetic Lime Ticker -->
+        <div class="hero-ticker" id="hero-ticker" aria-label="Skills marquee">
+          <div class="ticker-track" id="ticker-track">
+            <div class="ticker-group">
+              <span>AI WORKFLOWS</span>
+              <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2Z" fill="currentColor" /></svg>
+              <span>AGENTIC AI</span>
+              <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2Z" fill="currentColor" /></svg>
+              <span>AUTOMATIONS</span>
+              <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2Z" fill="currentColor" /></svg>
+              <span>VIDEO EDITING</span>
+              <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2Z" fill="currentColor" /></svg>
+              <span>SHORTSSAATHI</span>
+              <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2Z" fill="currentColor" /></svg>
+              <span>MOTION GRAPHICS</span>
+              <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2Z" fill="currentColor" /></svg>
+              <span>FIVERR: OG_RADHEY</span>
+              <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2Z" fill="currentColor" /></svg>
+            </div>
+            <div class="ticker-group" aria-hidden="true">
+              <span>AI WORKFLOWS</span>
+              <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2Z" fill="currentColor" /></svg>
+              <span>AGENTIC AI</span>
+              <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2Z" fill="currentColor" /></svg>
+              <span>AUTOMATIONS</span>
+              <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2Z" fill="currentColor" /></svg>
+              <span>VIDEO EDITING</span>
+              <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2Z" fill="currentColor" /></svg>
+              <span>SHORTSSAATHI</span>
+              <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2Z" fill="currentColor" /></svg>
+              <span>MOTION GRAPHICS</span>
+              <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2Z" fill="currentColor" /></svg>
+              <span>FIVERR: OG_RADHEY</span>
+              <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2Z" fill="currentColor" /></svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 2: DISSECTION / EDIT & AI LAB ==================== -->
+      <section class="section incision" id="incision" data-stage="standby" aria-label="Interactive AI and Editing Lab">
+        <!-- Giant Outlined Parallax Background Type -->
+        <div class="outline-parallax" id="incision-outline" aria-hidden="true">
+          <div class="outline-parallax-track" id="outline-track">
+            <span>SHORTSSAATHI &nbsp; AGENTIC AI &nbsp; MPEC KANPUR &nbsp;</span>
+            <span>SHORTSSAATHI &nbsp; AGENTIC AI &nbsp; MPEC KANPUR &nbsp;</span>
+          </div>
+        </div>
+
+        <div class="incision-inner">
+          <!-- Yellow Incision Bar slicing across the brain -->
+          <div class="incision-bar" id="incision-bar" aria-hidden="true"></div>
+
+          <!-- Interactive Brain Hitbox -->
+          <button
+            type="button"
+            class="brain-hitbox"
+            id="brain-hitbox"
+            aria-label="Click the 3D neural core to dissect Krishna's AI and editing stack"
+            data-cursor="> AUTHORIZE INCISION"
+            data-cursor-theme="yellow"
+            data-cursor-mode="on-brain"
+          >
+            <span class="hitbox-pill">CLICK CORE TO DISSECT</span>
+          </button>
+
+          <!-- Stage 2a: Left Subject Card -->
+          <div class="incision-subject" id="incision-subject">
+            <div class="subject-top">
+              <svg class="star-svg star-xs" viewBox="0 0 24 24"><path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2Z" fill="#b8ff00" /></svg>
+              <span>SUBJECT ACQUIRED</span>
+            </div>
+            <div class="subject-line"></div>
+            <div class="subject-photo-box" data-cursor="> KD-001 DOSSIER" data-cursor-theme="yellow">
+              <svg class="subject-photo-stroke" viewBox="0 0 180 230" preserveAspectRatio="none" aria-hidden="true">
+                <polygon
+                  points="26,1 179,1 179,204 153,229 1,229 1,26"
+                  fill="none"
+                  stroke="#f2ede4"
+                  stroke-width="1.5"
+                  vector-effect="non-scaling-stroke"
+                />
+              </svg>
+              <div class="subject-photo-clip" id="subject-photo">
+                <img
+                  src="./assets/krishna-portrait.jpg"
+                  alt="Krishna Dwivedi portrait"
+                  class="subject-real-photo"
+                  loading="eager"
+                />
+                <span class="photo-scanline" aria-hidden="true"></span>
+                <span class="photo-badge">KD-001</span>
+              </div>
+            </div>
+            <div class="subject-dialogue">
+              <span class="sub-tag">SUB &gt;</span>
+              <div class="sub-lines" id="sub-lines">
+                <p>"AI workflows meet video craft."</p>
+                <p>"Building ShortsSaathi &amp; agents."</p>
+                <p>"Click core to probe all 7 nodes."</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stage 2b: Probe Index Panel (Exact 7 Brain Nodes) -->
+          <aside class="probe-index marching-border corner-brackets" id="probe-index" hidden>
+            <div class="probe-group">
+              <div class="probe-group-title">BRAINSTEM</div>
+              <button type="button" class="probe-item" data-node="1"><span>AIW-01</span> AI WORKFLOWS</button>
+              <button type="button" class="probe-item" data-node="2"><span>AGT-02</span> AGENTIC AI</button>
+            </div>
+            <div class="probe-group">
+              <div class="probe-group-title">CEREBELLUM</div>
+              <button type="button" class="probe-item" data-node="3"><span>ATM-03</span> AUTOMATIONS</button>
+              <button type="button" class="probe-item" data-node="4"><span>VED-04</span> VIDEO EDITING</button>
+            </div>
+            <div class="probe-group">
+              <div class="probe-group-title">CORTEX</div>
+              <button type="button" class="probe-item" data-node="5"><span>MTX-05</span> MOTION GRAPHICS</button>
+              <button type="button" class="probe-item" data-node="6"><span>COD-06</span> CODING</button>
+              <button type="button" class="probe-item" data-node="7"><span>REV-07</span> REVERSE ENGINEERING</button>
+            </div>
+            <button
+              type="button"
+              class="probe-end-btn"
+              id="probe-end-btn"
+              data-cursor="> END DISSECTION"
+              data-cursor-theme="pink"
+            >
+              END DISSECTION
+            </button>
+          </aside>
+
+          <!-- Stage 2b: 3D-Projected Hazard Pins [1]–[6] -->
+          <div class="brain-nodes" id="brain-nodes" hidden></div>
+
+          <!-- Stage 2b: Probe Report Prompt + Card -->
+          <div class="probe-cta" id="probe-cta" hidden>
+            <span class="blink-strong">CLICK A NUMBER<br />TO PROBE</span>
+          </div>
+
+          <aside class="probe-report marching-border corner-brackets" id="probe-report" aria-live="polite" hidden>
+            <div class="probe-report-top">
+              <span class="probe-report-id" id="report-id">AIW-01</span>
+              <button type="button" class="hud-close" id="report-close" aria-label="Close probe report">×</button>
+            </div>
+            <h3 class="probe-report-title" id="report-title">AI WORKFLOWS</h3>
+            <dl class="probe-report-dl">
+              <div><dt>PRIMARY TISSUE</dt><dd id="report-region"></dd></div>
+              <div><dt>FINDING</dt><dd id="report-finding"></dd></div>
+              <div><dt>SELECTIVE ADVANTAGE</dt><dd id="report-output"></dd></div>
+            </dl>
+          </aside>
+
+          <!-- Right Chamfered Vitals / Signal HUD -->
+          <div class="vitals" id="vitals">
+            <svg class="chamfer-svg" viewBox="0 0 230 365" preserveAspectRatio="none" aria-hidden="true">
+              <polygon
+                points="24,1 229,1 229,336 200,364 1,364 1,24"
+                fill="rgba(20, 18, 16, 0.72)"
+                stroke="#f2ede4"
+                stroke-width="1"
+                vector-effect="non-scaling-stroke"
+              />
+            </svg>
+            <div class="vitals-inner">
+              <div class="vitals-head">STATUS: <span id="vitals-status">CORE<br />STANDBY</span></div>
+              <div class="vitals-metrics">
+                <div><span>SYNC</span><strong id="v-sync">LOCK</strong></div>
+                <div><span>MODE</span><strong id="v-mode">LAB</strong></div>
+                <div><span>STATE</span><strong id="v-hr">LIVE</strong></div>
+              </div>
+              <div class="ecg-canvas-wrap">
+                <canvas id="ecg-canvas" width="220" height="72" aria-hidden="true"></canvas>
+              </div>
+              <div class="vitals-stamp" id="vitals-stamp">SIGNAL SIM // LAB</div>
+            </div>
+          </div>
+
+          <!-- Stage 2c: Terminated Specimen Bag Cards (6 Nodes) -->
+          <div class="brain-files" id="brain-files" hidden>
+            <div class="brain-files-head">
+              <span class="badge badge-yellow">SPECIMEN FILES RELEASED</span>
+              <button type="button" class="text-box-btn" id="reopen-scan-btn">RE-OPEN CORE</button>
+            </div>
+            <div class="brain-files-grid" id="brain-files-grid"></div>
+          </div>
+
+          <!-- Bottom Hazard Status Strip -->
+          <div class="incision-bottom">
+            <div class="hazard-tag hazard-wide">
+              <span class="hazard-tag-text" id="hazard-status-text">
+                PROCEDURE STANDBY — CLICK CORE TO DISSECT
+              </span>
+              <span class="hazard-chevrons" aria-hidden="true"></span>
+            </div>
+            <a href="#harvest" class="text-box-btn" data-cursor="> WORK DOSSIER" data-cursor-theme="yellow">
+              WORK DOSSIER ↓
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 3: HARVEST / WORK SHOWCASE ==================== -->
+      <section class="section harvest" id="harvest" aria-label="Work and Delivery Dossier">
+        <div class="harvest-bg" id="harvest-bg" aria-hidden="true">
+          <span>KD 01 /</span>
+          <span>2026</span>
+        </div>
+
+        <div class="harvest-inner">
+          <!-- Stage 3a: Filing Scan Progress -->
+          <div class="harvest-filing" id="harvest-filing" hidden>
+            <div class="filing-label">COMPILING FRESH EDIT PACKAGE...</div>
+            <div class="filing-track"><div class="filing-bar" id="filing-bar"></div></div>
+          </div>
+
+          <!-- Stage 3b: Project Type Filter -->
+          <div class="harvest-form-wrap" id="harvest-form-wrap" hidden>
+            <div class="harvest-form marching-border corner-brackets">
+              <span class="badge badge-pink">REQUISITION FILTER</span>
+              <h2>SELECT PROJECT TYPE</h2>
+              <p>Filter Krishna's AI workflow, automation, and video editing capabilities.</p>
+              <form id="harvest-form">
+                <label class="check-chip"><input type="checkbox" name="fmt" value="ai" checked /><span>[AI &amp; AGENTIC SYSTEMS]</span></label>
+                <label class="check-chip"><input type="checkbox" name="fmt" value="edit" checked /><span>[VIDEO &amp; AI EDITS]</span></label>
+                <label class="check-chip"><input type="checkbox" name="fmt" value="web" checked /><span>[3D WEB &amp; GAMES]</span></label>
+                <label class="check-chip"><input type="checkbox" name="fmt" value="auto" checked /><span>[AUTOMATIONS]</span></label>
+                <button type="submit" class="release-btn" id="release-btn" data-cursor="> RELEASE PARTS" data-cursor-theme="yellow">
+                  RELEASE PARTS
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Stage 3c: Analysis Complete Report -->
+          <div class="harvest-report" id="harvest-report">
+            <!-- Left Column: Title + Three.js PBR Cardboard Parcel Manifest -->
+            <div class="report-left">
+              <h2 class="harvest-title">
+                <span>ANALYSIS</span>
+                <span class="lime-italic">COMPLETE</span>
+              </h2>
+
+              <div class="vector-frame parcel-card">
+                <svg class="chamfer-svg" viewBox="0 0 430 520" preserveAspectRatio="none" aria-hidden="true">
+                  <polygon
+                    points="28,1 429,1 429,482 391,519 1,519 1,28"
+                    fill="rgba(20, 18, 16, 0.72)"
+                    stroke="#f2ede4"
+                    stroke-width="1"
+                    vector-effect="non-scaling-stroke"
+                  />
+                </svg>
+                <div class="parcel-inner">
+                  <div class="parcel-head">
+                    <span class="badge badge-yellow">FRESH PARTS PACKAGE</span>
+                    <span class="parcel-id">SPECIMEN 001-KD</span>
+                  </div>
+
+                  <div class="parcel-gl-wrap">
+                    <canvas id="parcel-gl-canvas" aria-label="Rotating 3D textured cardboard parcel box"></canvas>
+                  </div>
+
+                  <dl class="parcel-dl">
+                    <div><dt>SUBJECT</dt><dd>KRISHNA DWIVEDI</dd></div>
+                    <div><dt>DEGREE</dt><dd>B.Tech CSE-AI, MPEC Kanpur (AKTU) 2025–2029</dd></div>
+                    <div><dt>COMMUNITIES</dt><dd>Tech4Hack Lead • GDG Kanpur • AWS Dehradun</dd></div>
+                    <div><dt>FREELANCE</dt><dd>Fiverr — og_radhey</dd></div>
+                    <div><dt>HABITAT</dt><dd>Kannauj, UP, India</dd></div>
+                  </dl>
+
+                  <div class="barcode parcel-barcode" aria-hidden="true">
+                    <svg viewBox="0 0 240 26" preserveAspectRatio="none">
+                      <g fill="#f2ede4">
+                        <rect x="0" y="0" width="4" height="26" /><rect x="7" y="0" width="2" height="26" />
+                        <rect x="13" y="0" width="7" height="26" /><rect x="24" y="0" width="2" height="26" />
+                        <rect x="30" y="0" width="5" height="26" /><rect x="39" y="0" width="8" height="26" />
+                        <rect x="51" y="0" width="2" height="26" /><rect x="57" y="0" width="6" height="26" />
+                        <rect x="67" y="0" width="2" height="26" /><rect x="73" y="0" width="7" height="26" />
+                        <rect x="84" y="0" width="3" height="26" /><rect x="91" y="0" width="5" height="26" />
+                        <rect x="100" y="0" width="2" height="26" /><rect x="106" y="0" width="8" height="26" />
+                        <rect x="118" y="0" width="2" height="26" /><rect x="124" y="0" width="6" height="26" />
+                        <rect x="134" y="0" width="3" height="26" /><rect x="141" y="0" width="7" height="26" />
+                        <rect x="152" y="0" width="2" height="26" /><rect x="158" y="0" width="5" height="26" />
+                        <rect x="167" y="0" width="4" height="26" /><rect x="175" y="0" width="8" height="26" />
+                        <rect x="187" y="0" width="2" height="26" /><rect x="193" y="0" width="6" height="26" />
+                        <rect x="203" y="0" width="3" height="26" /><rect x="210" y="0" width="7" height="26" />
+                        <rect x="221" y="0" width="4" height="26" /><rect x="229" y="0" width="11" height="26" />
+                      </g>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Documented Systems & Capabilities -->
+            <div class="report-right">
+              <div class="report-bar">
+                <span class="report-honest">NO FAKE METRICS // NO FAKE TESTIMONIALS</span>
+                <button type="button" class="text-box-btn" id="open-filter-btn" data-cursor="> FILTER FORMATS" data-cursor-theme="yellow">
+                  TRY ANOTHER PROJECT TYPE
+                </button>
+              </div>
+
+              <div class="vector-frame deploy-card">
+                <svg class="chamfer-svg" viewBox="0 0 740 460" preserveAspectRatio="none" aria-hidden="true">
+                  <polygon
+                    points="28,1 739,1 739,422 701,459 1,459 1,28"
+                    fill="rgba(20, 18, 16, 0.74)"
+                    stroke="#f2ede4"
+                    stroke-width="1"
+                    vector-effect="non-scaling-stroke"
+                  />
+                </svg>
+                <div class="deploy-inner">
+                  <!-- Chamfered Left Motion-Graphics Preview Monitor -->
+                  <div class="preview-col">
+                    <div class="preview-clip">
+                      <canvas id="preview-canvas" width="360" height="468" aria-label="Live motion graphics preview monitor"></canvas>
+                      <span class="preview-badge" id="preview-badge">PRODUCT</span>
+                    </div>
+                  </div>
+
+                  <!-- Right Interactive Projects List -->
+                  <div class="deploy-list-col">
+                    <div class="deploy-kicker">PROJECTS DOSSIER</div>
+                    <ul class="deploy-list" id="deploy-list"></ul>
+                    <p class="deploy-caption" id="deploy-caption">
+                      Hover any project to preview — click to open its full case study.
+                    </p>
+                    <div class="deploy-action-row">
+                      <button
+                        type="button"
+                        id="open-case-btn"
+                        class="text-box-btn"
+                        data-cursor="> CASE STUDY"
+                        data-cursor-theme="yellow"
+                      >
+                        OPEN CASE STUDY →
+                      </button>
+                      <a
+                        id="deploy-repo-link"
+                        class="text-box-btn deploy-repo-link"
+                        href="https://github.com/krishna81277/visual-task-factory"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-cursor="> OPEN GITHUB"
+                        data-cursor-theme="pink"
+                        hidden
+                      >
+                        GITHUB: VISUAL-TASK-FACTORY ↗
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Rotating Biohazard Icon + Deliver CTA -->
+              <div class="deliver-row">
+                <svg class="biohazard-spin" viewBox="0 0 64 64" aria-hidden="true">
+                  <circle cx="32" cy="32" r="6" fill="#f3cf00" />
+                  <circle cx="32" cy="17" r="12" fill="none" stroke="#f3cf00" stroke-width="4.5" stroke-dasharray="26 52" />
+                  <circle cx="19" cy="39.5" r="12" fill="none" stroke="#f3cf00" stroke-width="4.5" stroke-dasharray="26 52" transform="rotate(120 19 39.5)" />
+                  <circle cx="45" cy="39.5" r="12" fill="none" stroke="#f3cf00" stroke-width="4.5" stroke-dasharray="26 52" transform="rotate(240 45 39.5)" />
+                  <circle cx="32" cy="32" r="26" fill="none" stroke="#f3cf00" stroke-width="1.2" stroke-dasharray="5 5" />
+                </svg>
+                <button type="button" class="deliver-btn" id="open-contact-btn" data-cursor="> HIRE OG_RADHEY" data-cursor-theme="pink">
+                  <span class="blink-strong">HIRE ON FIVERR</span>
+                  <span class="deliver-sub">FIVERR: OG_RADHEY // SHORTSSAATHI // KANNAUJ, UP</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 4: FULL DOSSIER (EXP, ACHIEVEMENTS, SKILLS, LINKS) ==================== -->
+      <div class="mid-ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <div class="ticker-group">
+            <span>MPEC KANPUR</span>
+            <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2Z" fill="currentColor" /></svg>
+            <span>TECH4HACK LEAD</span>
+            <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2Z" fill="currentColor" /></svg>
+            <span>GDG KANPUR</span>
+            <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2Z" fill="currentColor" /></svg>
+            <span>AWS DEHRADUN</span>
+            <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2Z" fill="currentColor" /></svg>
+            <span>SAMSUNG INNOVATION CAMPUS</span>
+            <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2Z" fill="currentColor" /></svg>
+            <span>NATIONAL AI SCHOLAR 2027</span>
+            <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2Z" fill="currentColor" /></svg>
+          </div>
+          <div class="ticker-group">
+            <span>MPEC KANPUR</span>
+            <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2Z" fill="currentColor" /></svg>
+            <span>TECH4HACK LEAD</span>
+            <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2Z" fill="currentColor" /></svg>
+            <span>GDG KANPUR</span>
+            <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2Z" fill="currentColor" /></svg>
+            <span>AWS DEHRADUN</span>
+            <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2Z" fill="currentColor" /></svg>
+            <span>SAMSUNG INNOVATION CAMPUS</span>
+            <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2Z" fill="currentColor" /></svg>
+            <span>NATIONAL AI SCHOLAR 2027</span>
+            <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2Z" fill="currentColor" /></svg>
+          </div>
+        </div>
+      </div>
+
+      <section class="section dossier" id="dossier" aria-label="Experience, Achievements, Skills and Links">
+        <!-- Ambient Live Three.js 3D Field behind #dossier -->
+        <canvas id="dossier-gl" class="dossier-gl" aria-hidden="true"></canvas>
+
+        <!-- Giant Scrubbed Outlined Backdrop Typography -->
+        <div class="dossier-bg-type" aria-hidden="true">
+          <div class="dossier-bg-track" id="dossier-bg-track">
+            <span>2025—2029 &nbsp; // &nbsp; MPEC KANPUR &nbsp; // &nbsp; RECORD 001 &nbsp; // &nbsp;</span>
+            <span>2025—2029 &nbsp; // &nbsp; MPEC KANPUR &nbsp; // &nbsp; RECORD 001 &nbsp; // &nbsp;</span>
+          </div>
+        </div>
+
+        <div class="dossier-inner">
+          <div class="dossier-head">
+            <span class="badge badge-yellow dossier-reveal">COMPLETE PERSONNEL RECORD</span>
+            <h2 class="dossier-title">
+              <span class="title-mask"><span class="d-word">EXPERIENCE &amp;</span></span>
+              <span class="title-mask"><span class="d-word lime-italic">CREDENTIALS</span></span>
+            </h2>
+            <p class="dossier-lead dossier-reveal">
+              B.Tech CSE-AI, MPEC Kanpur (AKTU) 2025–2029 · Tech4Hack Chapter Lead · GDG Kanpur &amp; AWS Dehradun member · Goal: foreign job after B.Tech.
+            </p>
+          </div>
+
+          <!-- Skills Strip -->
+          <div class="dossier-block">
+            <div class="dossier-label">SKILLS &amp; STACK</div>
+            <div class="skill-chips">
+              <span>AI WORKFLOWS</span>
+              <span>AGENTIC AI</span>
+              <span>AUTOMATIONS</span>
+              <span>FFMPEG</span>
+              <span>REMOTION</span>
+              <span>CAPCUT</span>
+              <span>GSAP</span>
+              <span>THREE.JS</span>
+              <span>PYTHON</span>
+              <span>JAVASCRIPT</span>
+              <span>THUMBNAIL DESIGN</span>
+              <span>HINDI SCRIPTING</span>
+            </div>
+          </div>
+
+          <!-- Two-Column Grid: Experience + Achievements -->
+          <div class="dossier-grid">
+            <!-- Experience -->
+            <div class="dossier-panel dossier-exp marching-border corner-brackets tilt-card">
+              <div class="card-glare" aria-hidden="true"></div>
+              <div class="dossier-label">EXPERIENCE</div>
+              <ul class="record-list record-timeline">
+                <li class="exp-rail" aria-hidden="true"><span id="exp-rail-fill"></span></li>
+                <li>
+                  <div class="rec-top"><strong>Freelance Video Editor</strong><span class="rec-tag">FIVERR • OG_RADHEY</span></div>
+                  <p>4 gigs: Video Editing, Thumbnail/Design, Article Writing, Hindi Scripts ($10 / $20 / $30).</p>
+                </li>
+                <li>
+                  <div class="rec-top"><strong>Content Writing Intern</strong><span class="rec-tag">NOV–DEC 2026</span></div>
+                  <p>Heloix / Crazy For Success</p>
+                </li>
+                <li>
+                  <div class="rec-top"><strong>Video Editor</strong><span class="rec-tag">SKILLBRIDGE</span></div>
+                  <p>Short-form editing and visual polish for SkillBridge content.</p>
+                </li>
+                <li>
+                  <div class="rec-top"><strong>CampusCrew Ambassador</strong><span class="rec-tag">SELECTED</span></div>
+                  <p>Selected student campus ambassador.</p>
+                </li>
+                <li>
+                  <div class="rec-top"><strong>EasyShiksha Campus Ambassador</strong><span class="rec-tag">APPROVED</span></div>
+                  <p>Approved campus ambassador program role.</p>
+                </li>
+                <li>
+                  <div class="rec-top"><strong>Tech4Hack Chapter Lead</strong><span class="rec-tag">LEADERSHIP</span></div>
+                  <p>Community lead at MPEC Kanpur alongside GDG Kanpur &amp; AWS Dehradun membership.</p>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Achievements -->
+            <div class="dossier-panel dossier-ach marching-border corner-brackets tilt-card">
+              <div class="card-glare" aria-hidden="true"></div>
+              <div class="dossier-label">ACHIEVEMENTS &amp; HACKATHONS</div>
+              <ul class="record-list">
+                <li><div class="rec-top"><strong>Samsung Innovation Campus 2026</strong><span class="rec-tag rec-lime">SELECTED</span></div></li>
+                <li><div class="rec-top"><strong>CampusCrew</strong><span class="rec-tag rec-lime">SELECTED</span></div></li>
+                <li><div class="rec-top"><strong>EasyShiksha</strong><span class="rec-tag rec-lime">APPROVED</span></div></li>
+                <li><div class="rec-top"><strong>National AI Scholar 2027</strong><span class="rec-tag rec-lime">SCHOLAR</span></div></li>
+                <li><div class="rec-top"><strong>OpenAI Academy Certificates</strong><span class="rec-tag">CERTIFIED</span></div></li>
+                <li><div class="rec-top"><strong>GDG AI Studio — ShortsSaathi Certificate</strong><span class="rec-tag">CERTIFIED</span></div></li>
+                <li><div class="rec-top"><strong>Artpic</strong><span class="rec-tag rec-pink">THIRD RUNNER-UP</span></div></li>
+                <li>
+                  <div class="rec-top"><strong>Hackathons</strong><span class="rec-tag">TEAM &amp; BUILD</span></div>
+                  <p>HackIndia (AgentGuard, Team Yugantar) · NASA Space Apps · Innodata · GDG BCET</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Clickable Brand-Themed 3D Links Matrix -->
+          <div class="dossier-block">
+            <div class="dossier-label">DIRECT LINKS // VERIFIED PROFILES</div>
+            <div class="links-grid">
+              <a class="link-card brand-linkedin" href="https://www.linkedin.com/in/krishna-dwivedi-926379410" target="_blank" rel="noopener noreferrer" data-cursor="> LINKEDIN" data-cursor-theme="yellow">
+                <div class="link-sheen" aria-hidden="true"></div>
+                <div class="link-top">
+                  <span class="brand-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.5c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21h-4V9z"/></svg>
+                  </span>
+                  <span class="link-arrow" aria-hidden="true">↗</span>
+                </div>
+                <span class="lk-k">LINKEDIN</span>
+                <span class="lk-v">krishna-dwivedi-926379410</span>
+                <span class="lk-meta">Career &amp; Network</span>
+                <span class="link-bar" aria-hidden="true"></span>
+              </a>
+
+              <a class="link-card brand-github" href="https://github.com/krishna81277" target="_blank" rel="noopener noreferrer" data-cursor="> GITHUB" data-cursor-theme="yellow">
+                <div class="link-sheen" aria-hidden="true"></div>
+                <div class="link-top">
+                  <span class="brand-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.55v-2.1c-3.2.7-3.88-1.38-3.88-1.38-.52-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.07.78 2.15v3.19c0 .3.2.67.8.55A11.5 11.5 0 0 0 12 .5z"/></svg>
+                  </span>
+                  <span class="link-arrow" aria-hidden="true">↗</span>
+                </div>
+                <span class="lk-k">GITHUB</span>
+                <span class="lk-v">github.com/krishna81277</span>
+                <span class="lk-meta">Code &amp; Projects</span>
+                <span class="link-bar" aria-hidden="true"></span>
+              </a>
+
+              <a class="link-card brand-instagram" href="https://www.instagram.com/dwivedi_krishna89" target="_blank" rel="noopener noreferrer" data-cursor="> INSTAGRAM" data-cursor-theme="pink">
+                <div class="link-sheen" aria-hidden="true"></div>
+                <div class="link-top">
+                  <span class="brand-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                  </span>
+                  <span class="link-arrow" aria-hidden="true">↗</span>
+                </div>
+                <span class="lk-k">INSTAGRAM</span>
+                <span class="lk-v">@dwivedi_krishna89</span>
+                <span class="lk-meta">Creator Profile</span>
+                <span class="link-bar" aria-hidden="true"></span>
+              </a>
+
+              <a class="link-card brand-fiverr" href="https://www.fiverr.com/og_radhey" target="_blank" rel="noopener noreferrer" data-cursor="> FIVERR" data-cursor-theme="yellow">
+                <div class="link-sheen" aria-hidden="true"></div>
+                <div class="link-top">
+                  <span class="brand-icon brand-icon-text" aria-hidden="true">fi<i class="fi-dot"></i></span>
+                  <span class="link-arrow" aria-hidden="true">↗</span>
+                </div>
+                <span class="lk-k">FIVERR</span>
+                <span class="lk-v">fiverr.com/og_radhey</span>
+                <span class="lk-meta">Hire • 4 Freelance Gigs</span>
+                <span class="link-bar" aria-hidden="true"></span>
+              </a>
+
+              <a class="link-card brand-freelancer" href="https://www.freelancer.com/u/krishna8960" target="_blank" rel="noopener noreferrer" data-cursor="> FREELANCER" data-cursor-theme="yellow">
+                <div class="link-sheen" aria-hidden="true"></div>
+                <div class="link-top">
+                  <span class="brand-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.1 3L16.3 6.2L22 4.3L14.1 3zM12.9 3.1L8.5 7.2L14.9 6.6L12.9 3.1zM7.6 8.1L2 14.3L7.2 12.2L7.6 8.1zM8.3 8.2L7.9 12.3L12.4 10.6L14.7 7.6L8.3 8.2zM8 13.1L7.3 20.6L12.2 11.4L8 13.1z"/></svg>
+                  </span>
+                  <span class="link-arrow" aria-hidden="true">↗</span>
+                </div>
+                <span class="lk-k">FREELANCER</span>
+                <span class="lk-v">freelancer.com/u/krishna8960</span>
+                <span class="lk-meta">Freelance Profile</span>
+                <span class="link-bar" aria-hidden="true"></span>
+              </a>
+
+              <a class="link-card brand-wellfound" href="https://wellfound.com/u/krishna-dwivedi-12" target="_blank" rel="noopener noreferrer" data-cursor="> WELLFOUND" data-cursor-theme="pink">
+                <div class="link-sheen" aria-hidden="true"></div>
+                <div class="link-top">
+                  <span class="brand-icon brand-icon-text" aria-hidden="true">W<i class="wf-colon">:</i></span>
+                  <span class="link-arrow" aria-hidden="true">↗</span>
+                </div>
+                <span class="lk-k">WELLFOUND</span>
+                <span class="lk-v">wellfound.com/u/krishna-dwivedi-12</span>
+                <span class="lk-meta">Startup Jobs Profile</span>
+                <span class="link-bar" aria-hidden="true"></span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Live Public GitHub Repositories Feed -->
+          <div class="dossier-block">
+            <div class="dossier-label-row">
+              <div class="dossier-label">LIVE GITHUB // PUBLIC REPOSITORIES</div>
+              <a href="https://github.com/krishna81277?tab=repositories" target="_blank" rel="noopener noreferrer" class="gh-all-link">
+                VIEW ALL ON GITHUB ↗
+              </a>
+            </div>
+            <div class="gh-repos-grid" id="gh-repos-grid">
+              <div class="gh-loading">Syncing public repositories from github.com/krishna81277...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 5: GRAND FINALE REAL 3D SCROLL OUTRO ==================== -->
+      <section class="section finale" id="finale" aria-label="Outro and call to action">
+        <!-- Live Real Three.js 3D TorusKnot + Hex Warp Tunnel + 1,000 Particles -->
+        <canvas id="finale-gl" class="finale-gl" aria-hidden="true"></canvas>
+
+        <div class="finale-inner">
+          <div class="finale-kicker">END OF FILE 001-KD // SIGNAL LOCKED</div>
+
+          <div class="finale-type" aria-hidden="false">
+            <div class="f-line f-line-1" id="f-line-1">LET'S BUILD</div>
+            <div class="f-line f-line-2" id="f-line-2">SOMETHING</div>
+            <div class="f-line f-line-3" id="f-line-3">UNREAL<span class="f-dot">.</span></div>
+          </div>
+
+          <p class="finale-sub">
+            AI Workflows · Agentic AI · Automations · Video Editing · 3D Web
+          </p>
+
+          <div class="finale-actions">
+            <button
+              type="button"
+              class="hazard-tag finale-hazard"
+              id="back-to-top-hazard"
+              data-cursor="> REBOOT TO TOP"
+              data-cursor-theme="yellow"
+            >
+              <span class="hazard-tag-text">SCROLL / CLICK TO REBOOT TOP ↑</span>
+              <span class="hazard-chevrons" aria-hidden="true"></span>
+            </button>
+
+            <a
+              href="https://www.fiverr.com/og_radhey"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="finale-cta"
+              data-cursor="> HIRE OG_RADHEY"
+              data-cursor-theme="yellow"
+            >
+              HIRE ON FIVERR ↗
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== PERSISTENT FOOTER ==================== -->
+    <footer class="footer" id="footer">
+      <div class="footer-left">
+        <div class="footer-default" id="footer-default">
+          <span class="footer-copy">© 2026 Krishna Dwivedi — B.Tech CSE-AI, MPEC Kanpur — Kannauj, UP</span>
+          <button type="button" class="footer-link" id="open-credits">ATTRIBUTIONS &gt;</button>
+          <button type="button" class="footer-link" id="footer-contact-btn">CONTACT &gt;</button>
+        </div>
+        <div class="footer-credits" id="footer-credits" hidden>
+          <button type="button" class="footer-link footer-back" id="close-credits">&lt; BACK</button>
+          <div class="footer-ticker">
+            <div class="footer-ticker-track">
+              <span>THREE.JS WEBGL • REAL 3D BRAIN (Z-ANATOMY, CC BY-SA 4.0) • GSAP SCROLLTRIGGER • LENIS • INTER 24PT • SHORTSSAATHI • FIVERR: OG_RADHEY • ZERO FAKE METRICS • </span>
+              <span>THREE.JS WEBGL • REAL 3D BRAIN (Z-ANATOMY, CC BY-SA 4.0) • GSAP SCROLLTRIGGER • LENIS • INTER 24PT • SHORTSSAATHI • FIVERR: OG_RADHEY • ZERO FAKE METRICS • </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-right">
+        <button type="button" id="footer-cv-btn" class="footer-button footer-outline" data-cursor="> CHOOSE CV PDF" data-cursor-theme="yellow">
+          DOWNLOAD CV
+        </button>
+        <a href="./brain.html" class="footer-button footer-outline" data-cursor="> 3D BRAIN LAB" data-cursor-theme="pink">
+          3D BRAIN LAB
+        </a>
+        <button type="button" class="footer-button footer-solid" id="btn-hire" data-cursor="> FIVERR: OG_RADHEY" data-cursor-theme="pink">
+          FIVERR: OG_RADHEY
+        </button>
+      </div>
+    </footer>
+
+    <!-- ==================== DUAL CV PICKER MODAL ==================== -->
+    <div class="modal-backdrop" id="cv-modal" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title" hidden>
+      <div class="modal-card marching-border corner-brackets" data-lenis-prevent>
+        <div class="modal-top">
+          <span class="badge badge-yellow">DUAL RESUME ARCHIVE</span>
+          <button type="button" class="hud-close" id="cv-modal-close" aria-label="Close resume picker">×</button>
+        </div>
+        <h2 id="cv-modal-title" class="modal-title">SELECT CV VERSION</h2>
+        <p class="modal-desc">
+          Pick the tailored PDF version for your role — Software/AI internships or Video/Content editing briefs.
+        </p>
+        <div class="modal-rows">
+          <div class="modal-row">
+            <div>
+              <span class="modal-k">TECH &amp; AI ROLES</span>
+              <div class="modal-v">Software &amp; AI Resume (PDF)</div>
+            </div>
+            <a
+              class="cv-download-btn"
+              href="./assets/Krishna-Dwivedi-Resume-Software-AI.pdf"
+              download="Krishna-Dwivedi-Resume-Software-AI.pdf"
+            >
+              DOWNLOAD ↓
+            </a>
+          </div>
+          <div class="modal-row">
+            <div>
+              <span class="modal-k" style="color:var(--pink)">CREATIVE &amp; FREELANCE</span>
+              <div class="modal-v">Video &amp; Content Resume (PDF)</div>
+            </div>
+            <a
+              class="text-box-btn"
+              href="./assets/Krishna-Dwivedi-Resume-Video-Content.pdf"
+              download="Krishna-Dwivedi-Resume-Video-Content.pdf"
+            >
+              DOWNLOAD ↓
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== CMD+K COMMAND PALETTE ==================== -->
+    <div class="cmdk-backdrop" id="cmdk-modal" role="dialog" aria-modal="true" aria-label="Command palette" hidden>
+      <div class="cmdk-box marching-border corner-brackets" data-lenis-prevent>
+        <div class="cmdk-input-row">
+          <span class="cmdk-prefix">&gt;</span>
+          <input
+            type="text"
+            id="cmdk-input"
+            class="cmdk-input"
+            placeholder="Jump to section, switch palette, open CV or profile..."
+            autocomplete="off"
+          />
+          <button type="button" class="cmdk-esc" id="cmdk-close">ESC</button>
+        </div>
+        <ul class="cmdk-list" id="cmdk-list" role="listbox"></ul>
+      </div>
+    </div>
+
+    <!-- ==================== PROJECT CASE-STUDY DRAWER ==================== -->
+    <div class="drawer-backdrop" id="case-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+      <aside class="drawer-panel marching-border corner-brackets" data-lenis-prevent>
+        <div class="drawer-top">
+          <span class="badge badge-yellow" id="drawer-tag">AI BUILD</span>
+          <button type="button" class="hud-close" id="drawer-close" aria-label="Close case study">×</button>
+        </div>
+        <h2 class="drawer-title" id="drawer-title">SHORTSSAATHI</h2>
+        <div class="drawer-meta" id="drawer-meta">Build with Google AI Studio (GDG BCET)</div>
+
+        <div class="drawer-section">
+          <div class="drawer-k">OVERVIEW / PROBLEM</div>
+          <p id="drawer-problem"></p>
+        </div>
+        <div class="drawer-section">
+          <div class="drawer-k">WHAT I BUILT</div>
+          <p id="drawer-built"></p>
+        </div>
+        <div class="drawer-section">
+          <div class="drawer-k">STACK &amp; TOOLS</div>
+          <div class="drawer-chips" id="drawer-tools"></div>
+        </div>
+        <div class="drawer-foot">
+          <a
+            id="drawer-repo-btn"
+            class="finale-cta drawer-repo"
+            href="https://github.com/krishna81277/visual-task-factory"
+            target="_blank"
+            rel="noopener noreferrer"
+            hidden
+          >
+            OPEN GITHUB REPO ↗
+          </a>
+          <button type="button" class="text-box-btn" id="drawer-dismiss">CLOSE</button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- ==================== REQUISITION / CONTACT MODAL (NO EMAIL) ==================== -->
+    <div class="modal-backdrop" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+      <div class="modal-card marching-border corner-brackets" data-lenis-prevent>
+        <div class="modal-top">
+          <span class="badge badge-pink">REQUISITION CHANNEL</span>
+          <button type="button" class="hud-close" id="modal-close" aria-label="Close modal">×</button>
+        </div>
+        <h2 id="modal-title" class="modal-title">WORK WITH KRISHNA</h2>
+        <p class="modal-desc">
+          Available for video editing, motion graphics, AI workflow setups, and automations — reach out on Fiverr.
+        </p>
+        <div class="modal-rows">
+          <div class="modal-row modal-linkedin">
+            <div><span class="modal-k" style="color:#0a66c2">LINKEDIN</span><div class="modal-v">linkedin.com/in/krishna-dwivedi-926379410</div></div>
+            <a class="text-box-btn" style="border-color:#0a66c2;color:#5aa9ff" href="https://www.linkedin.com/in/krishna-dwivedi-926379410" target="_blank" rel="noopener noreferrer">OPEN ↗</a>
+          </div>
+          <div class="modal-row modal-github">
+            <div><span class="modal-k" style="color:#f0f6fc">GITHUB</span><div class="modal-v">github.com/krishna81277</div></div>
+            <a class="text-box-btn" style="border-color:#f0f6fc;color:#f0f6fc" href="https://github.com/krishna81277" target="_blank" rel="noopener noreferrer">OPEN ↗</a>
+          </div>
+          <div class="modal-row modal-instagram">
+            <div><span class="modal-k" style="color:#e1306c">INSTAGRAM</span><div class="modal-v">@dwivedi_krishna89</div></div>
+            <a class="text-box-btn" style="border-color:#e1306c;color:#ff6a9e" href="https://www.instagram.com/dwivedi_krishna89" target="_blank" rel="noopener noreferrer">OPEN ↗</a>
+          </div>
+          <div class="modal-row modal-fiverr">
+            <div><span class="modal-k" style="color:#1dbf73">FIVERR</span><div class="modal-v">fiverr.com/og_radhey</div></div>
+            <a class="text-box-btn" style="border-color:#1dbf73;color:#1dbf73" href="https://www.fiverr.com/og_radhey" target="_blank" rel="noopener noreferrer">OPEN ↗</a>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <span>Krishna Dwivedi • og_radhey</span>
+          <span class="modal-toast" id="modal-toast" role="status"></span>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>

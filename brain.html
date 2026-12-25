@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Real 3D Brain • Three.js Wireframe + Particles</title>
+    <meta name="theme-color" content="#0a0907" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <style>*,:before,:after{box-sizing:border-box;margin:0;padding:0}html,body{color:#f2ede4;-webkit-font-smoothing:antialiased;background:#0a0907;width:100%;height:100%;font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;overflow:hidden}#brain-canvas{cursor:grab;width:100%;height:100%;display:block;position:fixed;inset:0}#brain-canvas:active{cursor:grabbing}.hud-grain{pointer-events:none;z-index:5;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");position:fixed;inset:0}.hud-top{pointer-events:none;z-index:10;justify-content:space-between;align-items:flex-start;gap:1rem;padding:1.25rem 1.6rem;display:flex;position:fixed;top:0;left:0;right:0}.title-kicker{letter-spacing:.16em;color:#888780;text-transform:uppercase;margin-bottom:.25rem;font-size:.72rem;font-weight:700}.title-main{letter-spacing:-.02em;text-transform:uppercase;color:#b8ff00;font-size:clamp(1.4rem,3.2vw,2.35rem);font-style:italic;font-weight:900;line-height:1}.title-main span{color:#f2ede4;font-style:normal}.stats-box{text-align:right;letter-spacing:.1em;color:#888780;text-transform:uppercase;font-variant-numeric:tabular-nums;font-size:.7rem;font-weight:700;line-height:1.55}.stats-box strong{color:#ff006e}.hud-bottom{-webkit-backdrop-filter:blur(12px);z-index:10;background:#100e0ce0;border:1px solid #f2ede42e;flex-wrap:nowrap;justify-content:center;align-items:center;gap:.42rem;max-width:calc(100vw - 1.5rem);padding:.48rem .6rem;display:flex;position:fixed;bottom:1.5rem;left:50%;transform:translate(-50%)}.ctrl-btn{appearance:none;color:#f2ede4;letter-spacing:.09em;text-transform:uppercase;cursor:pointer;white-space:nowrap;background:0 0;border:1px solid #f2ede438;padding:.55rem .82rem;font:700 .7rem/1 Inter,sans-serif;text-decoration:none;transition:background .18s,color .18s,border-color .18s}.ctrl-btn:hover{background:#f2ede41f;border-color:#f2ede4}.ctrl-btn.is-active{color:#0a0907;background:#b8ff00;border-color:#b8ff00}.ctrl-btn.accent{color:#ff006e;border-color:#ff006e}.ctrl-btn.accent:hover{color:#0a0907;background:#ff006e}.loader{z-index:30;text-align:center;background:#0a0907;place-items:center;transition:opacity .45s,visibility .45s;display:grid;position:fixed;inset:0}.loader.is-done{opacity:0;visibility:hidden;pointer-events:none}.loader-lbl{letter-spacing:.18em;color:#888780;text-transform:uppercase;margin-bottom:.65rem;font-size:.78rem;font-weight:700}.loader-pct{color:#b8ff00;font-variant-numeric:tabular-nums;font-size:clamp(2.8rem,10vw,5.5rem);font-style:italic;font-weight:900}.credit{color:#66655f;letter-spacing:.04em;z-index:9;pointer-events:none;font-size:.62rem;position:fixed;bottom:.45rem;left:1.6rem}@media (width<=640px){.hud-top{padding:.9rem 1rem}.hud-bottom{flex-wrap:wrap;gap:.35rem;padding:.4rem;bottom:1.65rem}.ctrl-btn{padding:.46rem .6rem;font-size:.62rem}.stats-box{font-size:.6rem}.credit{white-space:nowrap;left:50%;transform:translate(-50%)}}</style>
+    <script type="module" crossorigin src="./assets/brain-BsDWB7rA.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/DRACOLoader-4vF1_Lip.js">
+    <link rel="stylesheet" crossorigin href="./assets/DRACOLoader-4OId9l0t.css">
+  </head>
+  <body>
+    <div class="loader" id="loader">
+      <div>
+        <div class="loader-lbl">Loading Real Anatomical Brain Mesh</div>
+        <div class="loader-pct" id="loader-pct">0%</div>
+      </div>
+    </div>
+
+    <canvas id="brain-canvas"></canvas>
+    <div class="hud-grain"></div>
+
+    <header class="hud-top">
+      <div>
+        <div class="title-kicker">Krishna Dwivedi // Interactive WebGL</div>
+        <h1 class="title-main"><span>3D</span> BRAIN</h1>
+      </div>
+      <div class="stats-box" id="stats-box">
+        <div>PARTICLES: <strong id="stat-pts">—</strong></div>
+        <div>TRIANGLES: <strong id="stat-tris">—</strong></div>
+        <div>MOVE MOUSE • DRAG • ZOOM</div>
+      </div>
+    </header>
+
+    <nav class="hud-bottom" aria-label="3D brain controls">
+      <button type="button" class="ctrl-btn is-active" id="toggle-wire">Wireframe</button>
+      <button type="button" class="ctrl-btn is-active" id="toggle-pts">Particles</button>
+      <button type="button" class="ctrl-btn is-active" id="toggle-pulse">Pulse</button>
+      <button type="button" class="ctrl-btn" id="btn-palette">Cyber Palette</button>
+      <button type="button" class="ctrl-btn is-active" id="toggle-spin">Auto Spin</button>
+      <button type="button" class="ctrl-btn" id="btn-reset">Reset</button>
+      <a href="./" class="ctrl-btn accent">← Portfolio</a>
+    </nav>
+
+    <div class="credit">3D Anatomy: Z-Anatomy / itayinbarr/brainproject (CC BY-SA 4.0)</div>
+
+  </body>
+</html>

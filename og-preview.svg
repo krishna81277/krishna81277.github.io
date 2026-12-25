@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <pattern id="g" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M60 0H0V60" fill="none" stroke="#181612" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="rg" cx="76%" cy="50%" r="42%">
+      <stop offset="0%" stop-color="#ff006e" stop-opacity="0.32"/>
+      <stop offset="55%" stop-color="#b8ff00" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0a0907" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#0a0907"/>
+  <rect width="1200" height="630" fill="url(#g)"/>
+  <rect width="1200" height="630" fill="url(#rg)"/>
+  <rect x="0" y="0" width="1200" height="6" fill="#b8ff00"/>
+  <rect x="0" y="624" width="1200" height="6" fill="#ff006e"/>
+  <rect x="44" y="44" width="1112" height="542" fill="none" stroke="#2c2b27" stroke-width="1.5"/>
+
+  <!-- Right 3D Hex Portal & Neural Nodes -->
+  <g transform="translate(910,315)">
+    <polygon points="210,0 105,182 -105,182 -210,0 -105,-182 105,-182" fill="none" stroke="#b8ff00" stroke-width="2" stroke-opacity="0.55"/>
+    <polygon points="160,0 80,138 -80,138 -160,0 -80,-138 80,-138" fill="none" stroke="#ff006e" stroke-width="2.5" stroke-opacity="0.72" transform="rotate(18)"/>
+    <polygon points="108,0 54,93 -54,93 -108,0 -54,-93 54,-93" fill="none" stroke="#f3cf00" stroke-width="2" stroke-opacity="0.75" transform="rotate(-12)"/>
+    <g stroke="#ff006e" stroke-opacity="0.45" stroke-width="1.2">
+      <line x1="-65" y1="-70" x2="18" y2="-105"/><line x1="18" y1="-105" x2="88" y2="-45"/>
+      <line x1="88" y1="-45" x2="55" y2="48"/><line x1="55" y1="48" x2="-28" y2="85"/>
+      <line x1="-28" y1="85" x2="-88" y2="18"/><line x1="-88" y1="18" x2="-65" y2="-70"/>
+      <line x1="0" y1="0" x2="-65" y2="-70"/><line x1="0" y1="0" x2="88" y2="-45"/>
+      <line x1="0" y1="0" x2="-28" y2="85"/><line x1="0" y1="0" x2="55" y2="48"/>
+    </g>
+    <circle cx="-65" cy="-70" r="7" fill="#b8ff00"/>
+    <circle cx="18" cy="-105" r="7" fill="#ff006e"/>
+    <circle cx="88" cy="-45" r="7" fill="#f3cf00"/>
+    <circle cx="55" cy="48" r="7" fill="#b8ff00"/>
+    <circle cx="-28" cy="85" r="7" fill="#ff006e"/>
+    <circle cx="-88" cy="18" r="7" fill="#f3cf00"/>
+    <circle cx="0" cy="0" r="10" fill="#f2ede4"/>
+  </g>
+
+  <!-- Left Editorial Badges & Headline -->
+  <rect x="86" y="106" width="292" height="38" fill="#f3cf00"/>
+  <text x="102" y="132" font-family="Inter, Helvetica, Arial, sans-serif" font-weight="900" font-size="18" fill="#0a0907" letter-spacing="1">NAME: KRISHNA DWIVEDI</text>
+  <rect x="392" y="106" width="166" height="38" fill="#ff006e"/>
+  <text x="410" y="132" font-family="Inter, Helvetica, Arial, sans-serif" font-weight="900" font-size="18" fill="#0a0907" letter-spacing="1">FILE 001-KD</text>
+
+  <text x="86" y="274" font-family="Inter, Helvetica, Arial, sans-serif" font-weight="900" font-size="108" fill="#f2ede4" letter-spacing="-4">CREATIVE</text>
+  <text x="86" y="378" font-family="Inter, Helvetica, Arial, sans-serif" font-weight="900" font-style="italic" font-size="108" fill="#b8ff00" letter-spacing="-4">ENGINEER</text>
+
+  <text x="88" y="440" font-family="Inter, Helvetica, Arial, sans-serif" font-weight="700" font-size="23" fill="#f2ede4">AI Workflows  ·  Agentic AI  ·  Automations  ·  Video Editing</text>
+  <text x="88" y="482" font-family="Inter, Helvetica, Arial, sans-serif" font-weight="700" font-size="18" fill="#888780">B.Tech CSE-AI, MPEC Kanpur (AKTU)  ·  Fiverr: og_radhey  ·  Kannauj, UP</text>
+  <text x="88" y="528" font-family="Inter, Helvetica, Arial, sans-serif" font-weight="900" font-size="17" fill="#b8ff00" letter-spacing="1">GITHUB.COM/KRISHNA81277   //   LINKEDIN: KRISHNA-DWIVEDI-926379410</text>
+</svg>
