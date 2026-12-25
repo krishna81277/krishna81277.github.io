@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Real 3D Brain • Three.js Wireframe + Particles</title>
+    <meta name="theme-color" content="#0a0907" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #0a0907;
+        color: #f2ede4;
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      #brain-canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        cursor: grab;
+      }
+      #brain-canvas:active { cursor: grabbing; }
+
+      .hud-grain {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 5;
+        opacity: 0.04;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+
+      .hud-top {
+        position: fixed;
+        top: 0; left: 0; right: 0;
+        padding: 1.25rem 1.6rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 1rem;
+        pointer-events: none;
+        z-index: 10;
+      }
+
+      .title-kicker {
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        color: #888780;
+        text-transform: uppercase;
+        margin-bottom: 0.25rem;
+      }
+
+      .title-main {
+        font-size: clamp(1.4rem, 3.2vw, 2.35rem);
+        font-weight: 900;
+        font-style: italic;
+        letter-spacing: -0.02em;
+        line-height: 1;
+        text-transform: uppercase;
+        color: #b8ff00;
+      }
+      .title-main span { color: #f2ede4; font-style: normal; }
+
+      .stats-box {
+        text-align: right;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        color: #888780;
+        text-transform: uppercase;
+        font-variant-numeric: tabular-nums;
+        line-height: 1.55;
+      }
+      .stats-box strong { color: #ff006e; }
+
+      .hud-bottom {
+        position: fixed;
+        bottom: 1.5rem;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        gap: 0.42rem;
+        padding: 0.48rem 0.6rem;
+        background: rgba(16, 14, 12, 0.88);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(242, 237, 228, 0.18);
+        max-width: calc(100vw - 1.5rem);
+        z-index: 10;
+      }
+
+      .ctrl-btn {
+        appearance: none;
+        border: 1px solid rgba(242, 237, 228, 0.22);
+        background: transparent;
+        color: #f2ede4;
+        font: 700 0.7rem/1 "Inter", sans-serif;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        padding: 0.55rem 0.82rem;
+        cursor: pointer;
+        white-space: nowrap;
+        text-decoration: none;
+        transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+      }
+      .ctrl-btn:hover {
+        border-color: #f2ede4;
+        background: rgba(242, 237, 228, 0.12);
+      }
+      .ctrl-btn.is-active {
+        background: #b8ff00;
+        border-color: #b8ff00;
+        color: #0a0907;
+      }
+      .ctrl-btn.accent {
+        border-color: #ff006e;
+        color: #ff006e;
+      }
+      .ctrl-btn.accent:hover {
+        background: #ff006e;
+        color: #0a0907;
+      }
+
+      .loader {
+        position: fixed;
+        inset: 0;
+        z-index: 30;
+        background: #0a0907;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        transition: opacity 0.45s ease, visibility 0.45s ease;
+      }
+      .loader.is-done {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      .loader-lbl {
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        color: #888780;
+        text-transform: uppercase;
+        margin-bottom: 0.65rem;
+      }
+      .loader-pct {
+        font-size: clamp(2.8rem, 10vw, 5.5rem);
+        font-weight: 900;
+        font-style: italic;
+        color: #b8ff00;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .credit {
+        position: fixed;
+        left: 1.6rem;
+        bottom: 0.45rem;
+        font-size: 0.62rem;
+        color: #66655f;
+        letter-spacing: 0.04em;
+        z-index: 9;
+        pointer-events: none;
+      }
+      @media (max-width: 640px) {
+        .hud-top { padding: 0.9rem 1rem; }
+        .hud-bottom { bottom: 1.65rem; padding: 0.4rem; gap: 0.35rem; flex-wrap: wrap; }
+        .ctrl-btn { font-size: 0.62rem; padding: 0.46rem 0.6rem; }
+        .stats-box { font-size: 0.6rem; }
+        .credit { left: 50%; transform: translateX(-50%); white-space: nowrap; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="loader" id="loader">
+      <div>
+        <div class="loader-lbl">Loading Real Anatomical Brain Mesh</div>
+        <div class="loader-pct" id="loader-pct">0%</div>
+      </div>
+    </div>
+
+    <canvas id="brain-canvas"></canvas>
+    <div class="hud-grain"></div>
+
+    <header class="hud-top">
+      <div>
+        <div class="title-kicker">Krishna Dwivedi // Interactive WebGL</div>
+        <h1 class="title-main"><span>3D</span> BRAIN</h1>
+      </div>
+      <div class="stats-box" id="stats-box">
+        <div>PARTICLES: <strong id="stat-pts">—</strong></div>
+        <div>TRIANGLES: <strong id="stat-tris">—</strong></div>
+        <div>MOVE MOUSE • DRAG • ZOOM</div>
+      </div>
+    </header>
+
+    <nav class="hud-bottom" aria-label="3D brain controls">
+      <button type="button" class="ctrl-btn is-active" id="toggle-wire">Wireframe</button>
+      <button type="button" class="ctrl-btn is-active" id="toggle-pts">Particles</button>
+      <button type="button" class="ctrl-btn is-active" id="toggle-pulse">Pulse</button>
+      <button type="button" class="ctrl-btn" id="btn-palette">Cyber Palette</button>
+      <button type="button" class="ctrl-btn is-active" id="toggle-spin">Auto Spin</button>
+      <button type="button" class="ctrl-btn" id="btn-reset">Reset</button>
+      <a href="./" class="ctrl-btn accent">← Portfolio</a>
+    </nav>
+
+    <div class="credit">3D Anatomy: Z-Anatomy / itayinbarr/brainproject (CC BY-SA 4.0)</div>
+
+    <script type="module" src="/src/brain-demo.js"></script>
+  </body>
+</html>
